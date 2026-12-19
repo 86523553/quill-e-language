@@ -1,5 +1,10 @@
 # Quill 异步日志支持库（易语言）
 
+> **GitHub 开源地址：https://github.com/86523553/quill-e-language**
+> 发布版下载：https://github.com/86523553/quill-e-language/releases
+>
+> 完全开源、不限制使用（Unlicense 公有领域）。
+
 把 [Quill](https://github.com/odygrd/quill) v15.0.0 —— 一个 C++ 的高性能异步日志库 —— 封装成易语言支持库：
 **20 条命令**、**一份静态库通吃 VC98 / VC2017 / VC2019 / VC2022 / VC2026 六种静态链接器**、**零第三方依赖**。
 
@@ -30,7 +35,13 @@
 Quill-ELib-v1.0-build20-install.zip
 └─ Quill支持库-v1.0-build20\
    ├─ lib\quill.fne                  动态编译用
-   └─ static_lib\quill_static.lib    静态编译用
+   ├─ static_lib\quill_static.lib    静态编译用
+   ├─ 安装说明.txt
+   └─ 测试\                          自带测试工程（可自己复跑）
+      ├─ 多线程GUI测试.e             20 条命令逐条断言 + 8×500 并发
+      ├─ 控制台输出测试.e            无窗口子系统，专测控制台输出
+      ├─ 测试结果_*.txt              上次实测的断言明细
+      └─ 日志样本\                   Quill 真实写出的日志（含滚动备份）
 ```
 
 把这两个文件夹覆盖到易语言安装目录（如 `J:\e\`）就行。
