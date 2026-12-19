@@ -223,3 +223,31 @@ Copy-Item dist\quill_static.lib   <易语言目录>\static_lib\ -Force
 * 上游 Quill v15.0.0：MIT，Copyright (c) 2020 - present, Odysseas Georgoudis，见 `LICENSE-Quill.txt`。
   这部分是原作者的授权，我们无权替它放弃，所以 `src\include\quill\**` 保留 MIT 声明（放仓库里、一起分发都允许）。
 * 易语言 SDK 头 `lib2.h` 与易语言本体：版权归其权利人，本仓库不附带、不再分发。
+
+## 更新记录
+
+**build 20 r2（2026-12-19）** —— 修一个只在 VS2022 / VS2026 链接器上才暴露的致命错误：
+
+```
+libcmt.lib(ehvecdtr.obj) : error LNK2005: "void __stdcall `eh vector destructor iterator'(...)"
+                           已经在 quill_static.lib(qv_compat_asm.obj) 中定义
+libvcruntime.lib(trnsctrl.obj) : error LNK2005: ___CxxFrameHandler3
+                           已经在 quill_static.lib(qv_compat_crt.obj) 中定义
+xxx.exe : fatal error LNK1169: 找到一个或多个多重定义的符号
+```
+
+- **原因**：兼容层里为 VC6 预留的 `??_M`（`__eh vector destructor iterator`）和
+  `___CxxFrameHandler3` 其实**从来没有人引用**（本库用 `/D_HAS_EXCEPTIONS=0` 编译，
+  不产生异常表），可现代 CRT 自己会定义这两个符号。`quill_static.lib` 在链接命令里
+  排在 CRT 前面，兼容层的 obj 一旦被别的符号拉进来，两边的定义就撞在一起。
+  VC98 的 CRT 本来就没有这两个符号，所以只有新链接器报错。
+- **改法**：删掉这两个多余定义（`support\compat\qv_compat_asm.asm`、
+  `support\compat\qv_compat_crt.cpp`）。库里其余代码一行未改。
+- **验证**：拿易语言真实静态编译产生的 `000.obj`，照抄它的完整链接命令行
+  （`krnln_static.lib` + `spec_static.lib` + `quill_static.lib` + 系统 lib），
+  分别换 VC98 / VC2017 / VC2019 / VC2022 / VS2022 / VS2026 六个 link.exe：
+  **全部 0 错误**，产物分别 696,320 / 791,040 / 781,824 / 793,088 / 795,136 / 803,328 字节，
+  运行正常，依赖仍只有 `KERNEL32.dll`、`USER32.dll`。
+  库自带回归同样 6/6、20/20 断言通过。
+- 产物：`quill_static.lib` 5,745,496 → **5,744,966 字节**；`quill.fne` 472,064 → **478,208 字节**。
+

@@ -45,15 +45,12 @@ __imp__CreateSymbolicLinkW@12 dd offset _qv_thunk_cslw
 
 .code
 
-public ??_M@YGXPAXIIP6EX0@Z@Z
-??_M@YGXPAXIIP6EX0@Z@Z proc
-    jmp _qv_eh_vec_dtor@16
-??_M@YGXPAXIIP6EX0@Z@Z endp
-
-public ??__C@YGXPAX0IIP6EX00@ZP6EX0@Z@Z
-??__C@YGXPAX0IIP6EX00@ZP6EX0@Z@Z proc
-    jmp _qv_eh_vec_copy_ctor@24
-??__C@YGXPAX0IIP6EX00@ZP6EX0@Z@Z endp
+; 注意：这里**不再**定义 ??_M（eh vector destructor iterator）和
+; ??__C（eh vector copy constructor iterator）。
+; 本库以 /D_HAS_EXCEPTIONS=0 编译，obj 里没有异常表，也就从不引用这两个辅助函数；
+; 但现代 CRT 的 libcmt.lib(ehvecdtr.obj / ehveccpy.obj) 一定会定义它们，
+; 我们再定义一份就会 LNK2005（实测 VS2022/VS2026 链接器直接报错）。
+; VC6 侧没有引用，同样不需要它们。
 
 ; ---------------------------------------------------------------------------
 ; 惰性跳板：call 解析器（stdcall/cdecl 无参，不影响栈上原有参数）

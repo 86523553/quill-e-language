@@ -256,11 +256,11 @@ extern "C"
     ::abort();
   }
 
-  // 本库以 /EHsc 编译且不抛异常；这里只是占位，异常处理器不会被真正调用
-  int __cdecl __CxxFrameHandler3(void*, void*, void*, void*)
-  {
-    return 1; // ExceptionContinueSearch
-  }
+  // 注意：这里**不能**定义 __CxxFrameHandler3。
+  // 本库以 /D_HAS_EXCEPTIONS=0 编译，所有 obj 都不产生异常表，也就从不引用它；
+  // 但现代 CRT（libvcruntime.lib）一定会提供它，我们这边再定义一份就会
+  // LNK2005: ___CxxFrameHandler3 已经在 quill_static.lib(qv_compat_crt.obj) 中定义。
+  // VC6 侧同样不需要：没有引用，就不会去找它。
 
   int __stdcall __dyn_tls_init(void*, unsigned long, void*)
   {
