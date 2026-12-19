@@ -21,6 +21,19 @@
 | UTF-8 落盘 | 易语言侧传 GBK，库里转 UTF-8 写出，中文在 VS Code / 记事本正常 |
 | 运行时统计 | `取统计` 一行文本给出写入/丢弃/文件/滚动/首末时间 |
 
+## 下载（不想自己编译的话）
+
+到 [Releases](https://github.com/86523553/quill-e-language/releases) 下 `Quill-ELib-v1.0-build20-install.zip`，
+解压就是一个易语言安装目录形状的包：
+
+```
+Quill-ELib-v1.0-build20-install.zip
+└─ Quill支持库-v1.0-build20\
+   ├─ lib\quill.fne                  动态编译用
+   └─ static_lib\quill_static.lib    静态编译用
+```
+
+把这两个文件夹覆盖到易语言安装目录（如 `J:\e\`）就行。
 ## 安装
 
 1. 把 `quill.fne` 复制到易语言安装目录的 `lib\`。
