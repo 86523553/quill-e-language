@@ -1,0 +1,6 @@
+LIBRARY      quill
+DESCRIPTION  'Quill 异步日志支持库'
+
+EXPORTS
+    GetNewInf
+    quill_ProcessNotifyLib

@@ -1,0 +1,17 @@
+# 构建中间产物
+support/build/
+support/test/static_link/build/
+*.obj
+*.exp
+*.pdb
+*.ilk
+
+# 易语言 SDK 头（版权归易语言官方，不放仓库）
+support/include/lib2.h
+support/include/lib2.h.orig
+
+# 测试运行时产物
+测试结果.txt
+step.txt
+demo/*.log
+demo/日志样本/*.1.log
